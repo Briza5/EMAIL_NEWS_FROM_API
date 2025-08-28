@@ -1,8 +1,9 @@
 import requests # A simple HTTP request library
+import send_email # Importing the send_email module we created earlier
 
 api_key = "e9d21caa05574a5d81592b4d493b343c" # my API key
 url = "https://newsapi.org/v2/everything?q=tesla&"\
-    "from=2025-07-10&sortBy=publishedAt&apiKey="\
+    "from=2025-07-28&sortBy=publishedAt&apiKey="\
         "e9d21caa05574a5d81592b4d493b343c"
 
 """This script fetches the latest news articles about Tesla from the NewsAPI.
@@ -14,6 +15,11 @@ request = requests.get(url, headers=headers) # Fetching the content of the URL
 #content = request.text # Getting the text content of the response
 content = request.json() # Parsing the response as JSON
 # Accessing the articles from the JSON response
+message = ""
 for article in content["articles"]:
-    print(article["title"])
-    print(article["description"])
+    message = message + article["title"] + "\n" + str(article["description"]) + 2*"\n"
+
+message = message.encode('utf-8') # Encoding the message to UTF-8 to handle special characters    
+
+#print(message) # Printing the titles of the articles
+send_email.send_email(message)
